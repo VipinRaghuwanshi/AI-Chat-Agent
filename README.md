@@ -1,79 +1,91 @@
-# 🤖 AI Chat Agent (LangGraph + LangChain + Bun)
+# 🚀 LangGraph Multi-Agent System
 
-An advanced **AI Chat Agent** built using **LangChain, LangGraph, MongoDB, and Bun**, featuring persistent chat history, multi-thread conversations, and tool integration.
-
----
-
-## 🚀 Features
-
-* 🧠 AI-powered chat using Groq LLM
-* 🔄 Multi-thread conversations (ChatGPT-style)
-* 🗂️ Persistent chat history (MongoDB)
-* 🧭 Sidebar with recent chats
-* ⚡ LangGraph-based agent workflow
-* 🔧 Tool integration (Tavily Search)
-* 🚀 Ultra-fast runtime using **Bun**
-* 🎨 Modern UI (React + Tailwind)
+> A production-ready **Multi-Agent AI System** built using LangGraph, where multiple intelligent agents collaborate to generate accurate, structured, and self-improving responses.
 
 ---
 
-## 🧩 Architecture (LangGraph Flow)
+## 🧠 Overview
 
-![LangGraph Flow](./assets/graph.png)
+This project demonstrates how to design and implement a **multi-agent architecture** using LLMs, tools, and memory.
 
-### 🧠 Workflow Explanation
+Instead of relying on a single AI model, this system divides responsibilities across multiple agents:
 
-* **Start → Agent Node**
-* Agent decides:
+* 🔍 **Research Agent** → Gathers real-time information
+* ✍️ **Answer Agent** → Generates structured responses
+* 🧠 **Critic Agent** → Reviews and improves output
 
-  * Call tools ❓
-  * End response ✅
-* **Tools Node** executes external APIs
-* Flow loops until completion
+This results in a **more accurate, reliable, and scalable AI system**.
 
 ---
 
-## ⚙️ Tech Stack
-
-| Layer    | Tech                  |
-| -------- | --------------------- |
-| Runtime  | **Bun** ⚡             |
-| Frontend | React + Tailwind      |
-| Backend  | Bun + Express         |
-| AI       | LangChain + LangGraph |
-| Database | MongoDB               |
-| LLM      | Groq                  |
-| Tools    | Tavily Search         |
-
----
-
-## 📁 Project Structure
+## ⚙️ Architecture
 
 ```
-AI-Chat-Agent/
-│
-├── frontend/         # React frontend (Vite)
-├── models/           # MongoDB schemas
-├── db.js             # Database connection
-├── index.js          # Server (Bun runtime)
-├── .env              # Environment variables
-└── README.md
+User Input
+   ↓
+🔍 Research Agent
+   ↓
+🌐 Tavily Search Tool
+   ↓
+✍️ Answer Agent
+   ↓
+🧠 Critic Agent
+   ↓
+✅ Final Response
 ```
 
 ---
 
-## 🛠️ Installation (Bun)
+## ✨ Key Features
 
-### 1️⃣ Clone repository
+* 🤖 Multi-Agent AI System (LangGraph)
+* 🔗 Tool Integration (Tavily Search API)
+* 🧠 Self-Correcting Responses (Critic Agent)
+* 💾 Persistent Memory (Thread-based conversations)
+* 🗄️ MongoDB for chat history & threads
+* ⚡ REST API with Express.js
+* ⚡ **Ultra-fast runtime using Bun**
+* 🔄 Scalable architecture for SaaS applications
 
-```bash
-git clone https://github.com/YOUR_USERNAME/AI-Chat-Agent.git
-cd AI-Chat-Agent
+---
+
+## 🛠️ Tech Stack
+
+* **Bun ⚡ (Runtime)**
+* Express.js
+* MongoDB
+* LangGraph
+* Groq LLM
+* Tavily Search API
+
+---
+
+## 📡 API Endpoints
+
+### 🔹 POST `/chat`
+
+```json
+{
+  "message": "Explain AI agents",
+  "threadId": "123"
+}
+```
+
+### 🔹 GET `/history`
+
+```
+/history?threadId=123
+```
+
+### 🔹 GET `/threads`
+
+```
+/threads
 ```
 
 ---
 
-### 2️⃣ Install dependencies
+## ⚡ Installation & Setup
 
 ```bash
 bun install
@@ -81,19 +93,7 @@ bun install
 
 ---
 
-### 3️⃣ Setup environment variables
-
-Create `.env` file:
-
-```
-GROQ_API_KEY=your_key
-MONGO_URI=your_mongodb_url
-TAVILY_API_KEY=your_key
-```
-
----
-
-### 4️⃣ Run backend (Bun ⚡)
+## ▶️ Run Server
 
 ```bash
 bun run index.js
@@ -101,52 +101,24 @@ bun run index.js
 
 ---
 
-### 5️⃣ Run frontend
+## 🚀 Future Enhancements
 
-```bash
-cd frontend
-bun install
-bun run dev
-```
-
----
-
-## 🧪 API Endpoints
-
-### 🔹 Chat
-
-```
-POST /chat
-```
-
-### 🔹 History
-
-```
-GET /history?threadId=...
-```
-
-### 🔹 Threads
-
-```
-GET /threads
-```
+* 🔐 User Authentication (JWT / Firebase)
+* 💳 Subscription System (Stripe)
+* 🌐 Frontend UI (React / Next.js)
+* 📊 Usage tracking & analytics
+* 🔄 Workflow automation (n8n integration)
+* 🧩 Advanced multi-agent orchestration
 
 ---
 
-## 🧠 Agent Logic (LangGraph)
+## 💡 Why This Project Matters
 
-* Uses **state-based workflow**
-* Supports **conditional edges**
-* Dynamically calls tools when needed
-* Maintains **conversation memory**
+This project showcases:
+
+* Advanced **AI system design (Multi-Agent Architecture)**
+* Integration of **LLMs + Tools + Memory**
+* Real-world backend engineering practices
+* Foundation for building scalable **AI SaaS products**
 
 ---
-
-## 🌍 Future Improvements
-
-* 🔍 Search chats
-* 🗑️ Delete / Rename threads
-* ⚡ Streaming responses
-* 📌 Pin chats
-
-
