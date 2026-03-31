@@ -33,25 +33,47 @@ const llm = new ChatGroq({
     temperature: 0,
 }).bindTools(tools);
 
-async function callModel(state) {
-    const response = await llm.invoke(state.messages);
+async function researchAgent(state) {
+    const response = await llm.invoke([
+        { role: "system", content: "You are a research agent. Use tools to find information." },
+        ...state.messages
+    ]);
     return { messages: [response] };
 }
 
-function shouldContinue(state) {
-    const lastMessage = state.messages[state.messages.length - 1];
-    if (lastMessage.tool_calls?.length > 0) {
-        return 'tools';
-    }
-    return '__end__';
+async function answerAgent(state) {
+    const response = await llm.invoke([
+        { role: "system", content: "You are an expert answer generator. Give best answer." },
+        ...state.messages
+    ]);
+    return { messages: [response] };
+}
+
+async function criticAgent(state) {
+    const response = await llm.invoke([
+        { role: "system", content: "You are a strict AI reviewer. Fix mistakes, improve clarity, remove hallucinations, and give a final polished answer." },
+        ...state.messages
+    ]);
+    return { messages: [response] };
 }
 
 const workflow = new StateGraph(MessagesAnnotation)
-    .addNode('agent', callModel)
+    .addNode('research', researchAgent)
     .addNode('tools', toolNode)
-    .addEdge('__start__', 'agent')
-    .addEdge('tools', 'agent')
-    .addConditionalEdges('agent', shouldContinue);
+    .addNode('answer', answerAgent)
+    .addNode('critic', criticAgent)
+
+    .addEdge('__start__', 'research')
+
+    .addConditionalEdges('research', (state) => {
+        const last = state.messages.at(-1);
+        return last.tool_calls?.length ? 'tools' : 'answer';
+    })
+
+    .addEdge('tools', 'research')
+
+    .addEdge('answer', 'critic')
+    .addEdge('critic', '__end__');
 
 const agentApp = workflow.compile({ checkpointer });
 
